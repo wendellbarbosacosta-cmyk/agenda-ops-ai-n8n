@@ -38,7 +38,7 @@ flowchart LR
 - `F3.3` `.env.example` + `prompts/agente_atendimento_clinica.md` + `prompts/resumo_transbordo_humano.md`.
 - `F3.4` `tests/test_workflow_security.py` auditando conexões, zero segredos, paridade `.env.example` e travas obrigatórias.
 
-### `F4` — Melhorias Consultivas (V2) e Painel Executivo HTML ⏳
+### `F4` — Melhorias Consultivas (V2) e Painel Executivo HTML ✅
 - `F4.1` `docs/RECOMENDACOES_MELHORIAS_V2.md` (lembrete 24h anti-no-show, triagem de áudio via Whisper, confirmação em 1 toque, dashboards de conversão por canal/horário).
 - `F4.2` `src/gerar_painel.py` → `outputs/painel_agenda_ops.html` + 2 gráficos 300 DPI em `outputs/graficos/`.
 - **Portão de saída:** inspeção visual real via Chrome headless + `read_file` corrigindo qualquer sobreposição ou corte.
@@ -57,5 +57,5 @@ flowchart LR
 | **F1** | Arquitetura em grafo, KB, transbordo, KPIs, WhatsApp/LGPD e roadmap | ✅ Concluída |
 | **F2** | Motor SQLite/RAG/Roteador + 150 atendimentos + planilha 4 abas | ✅ Concluída |
 | **F3** | `n8n` `.json` + `Make` blueprint + prompts + testes de segurança | ✅ Concluída |
-| **F4** | Recomendações V2 + painel HTML + gráficos 300 DPI | ⏳ Pendente |
+| **F4** | Recomendações V2 + painel HTML + gráficos 300 DPI | ✅ Concluída |
 | **F5** | Handover + capa `1280×769` + CI verde + auditoria independente | ⏳ Pendente |
