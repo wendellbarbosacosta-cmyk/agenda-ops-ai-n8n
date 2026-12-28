@@ -43,7 +43,7 @@ flowchart LR
 - `F4.2` `src/gerar_painel.py` → `outputs/painel_agenda_ops.html` + 2 gráficos 300 DPI em `outputs/graficos/`.
 - **Portão de saída:** inspeção visual real via Chrome headless + `read_file` corrigindo qualquer sobreposição ou corte.
 
-### `F5` — Handover (15 min), Capa `1280×769`, CI e Auditor Independente ⏳
+### `F5` — Handover (15 min), Capa `1280×769`, CI e Auditor Independente ✅
 - `F5.1` `docs/GUIA_HANDOVER_OPERACAO.md` + `.github/workflows/ci.yml`.
 - `F5.2` Capa `1280×769` RGB inspecionada visualmente (`outputs/capa_agenda_ops_1280x769.png`).
 - `F5.3` Revisão final por auditor independente (`5/5 PASS`), PR #5 e CI verde em `main`.
@@ -58,4 +58,4 @@ flowchart LR
 | **F2** | Motor SQLite/RAG/Roteador + 150 atendimentos + planilha 4 abas | ✅ Concluída |
 | **F3** | `n8n` `.json` + `Make` blueprint + prompts + testes de segurança | ✅ Concluída |
 | **F4** | Recomendações V2 + painel HTML + gráficos 300 DPI | ✅ Concluída |
-| **F5** | Handover + capa `1280×769` + CI verde + auditoria independente | ⏳ Pendente |
+| **F5** | Handover + capa `1280×769` + CI verde + auditoria independente | ✅ Concluída |
