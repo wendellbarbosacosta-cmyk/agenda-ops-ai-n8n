@@ -34,7 +34,7 @@ Clínicas, consultórios e empresas de serviço perdem agendamentos fora do hor�
 | **F1** | Arquitetura em grafo (6 camadas), KB factual, regras de transbordo, KPIs, WhatsApp/LGPD e roadmap | ✅ Concluída |
 | **F2** | Motor Python/SQLite/Pydantic: KB RAG, agenda anti-choque, simulador de 150 atendimentos, Excel 4 abas e `pytest` | ✅ Concluída |
 | **F3** | Workflows exportáveis (`n8n` + blueprint `Make`), prompts, `.env.example` e testes de segurança | ✅ Concluída |
-| **F4** | Recomendações consultivas V2 + painel HTML executivo + gráficos 300 DPI inspecionados visualmente | ⏳ Pendente |
+| **F4** | Recomendações consultivas V2 + painel HTML executivo + gráficos 300 DPI inspecionados visualmente | ✅ Concluída |
 | **F5** | Guia de handover (15 min), capa `1280×769`, CI GitHub Actions e auditoria independente final | ⏳ Pendente |
 
 ## Aviso de portfólio e dados
