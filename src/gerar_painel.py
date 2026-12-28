@@ -481,7 +481,9 @@ def gerar_painel_html(
   <footer>
     AgendaOps AI · Portfólio técnico de Wendell Barbosa Costa
     (Tecnólogo em Ciência de Dados e Inteligência Artificial — Instituto Infnet) ·
-    Dados 100% sintéticos e anonimizados (SHA-256).
+    {resumo['total_webhooks_recebidos']} webhooks ({resumo['webhooks_duplicados_ignorados']}
+    duplicados ignorados · {resumo['silencio_ia_pausada']} silenciados ia_pausada) ·
+    {resumo['registros_pii_removida']} redação PII LGPD · SHA-256.
   </footer>
 </div>
 </body>
