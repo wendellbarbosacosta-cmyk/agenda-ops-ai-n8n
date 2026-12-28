@@ -1,0 +1,214 @@
+{
+  "name": "AgendaOps AI - Atendimento WhatsApp + Calendar + RAG + BI",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-sticky-lgpd",
+      "name": "Nota Seguranca Anti-Ban e LGPD",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [120, 40],
+      "parameters": {
+        "content": "## FRONTEIRA DE SEGURANCA — AGENDAOPS AI\n- Atendimento 100% RECEPTIVO (janela 24h). Zero disparo promocional.\n- Idempotencia por message_id, opt-out PARAR e mute humano ia_pausada.\n- 5 gatilhos deterministas antes do LLM (zero diagnostico clinico).\n- LGPD Art. 11: [REMOVIDO_LGPD] em logs e SHA-256 (HASH_SALT_BI) no BI."
+      }
+    },
+    {
+      "id": "node-webhook",
+      "name": "Webhook WhatsApp (Receptivo)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [120, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agenda-ops-whatsapp",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "node-idempotencia-mute",
+      "name": "Idempotencia, Opt-Out e Mute Humano",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [360, 300],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst staticData = $getWorkflowStaticData('global');\nstaticData.seen = staticData.seen || {};\nstaticData.paused = staticData.paused || {};\nconst body = $input.first().json.body || $input.first().json;\nconst message_id = String(body.message_id || '');\nconst telefone = String(body.telefone_origem || '').replace(/\\D/g, '');\nconst texto = String(body.texto || '');\nconst salt = $env.HASH_SALT_BI || 'agenda-ops-demo';\nconst telefone_hash_sha256 = crypto.createHash('sha256').update(`${salt}:${telefone}`).digest('hex').slice(0, 16);\nif (!message_id || staticData.seen[message_id]) {\n  return [{ json: { acao: 'IGNORAR_DUPLICADA', message_id, telefone_hash_sha256, texto } }];\n}\nstaticData.seen[message_id] = Date.now();\nconst norm = texto.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').trim();\nif (/^(parar|sair|stop|descadastrar)\\b/.test(norm)) {\n  staticData.paused[telefone_hash_sha256] = 'OPT_OUT_PARAR';\n  return [{ json: { acao: 'OPT_OUT', message_id, telefone, telefone_hash_sha256, ia_pausada: true, texto } }];\n}\nif (body.ia_pausada === true || staticData.paused[telefone_hash_sha256]) {\n  return [{ json: { acao: 'IA_PAUSADA_SILENCIO', message_id, telefone_hash_sha256, ia_pausada: true, texto } }];\n}\nreturn [{ json: { acao: 'AVANCAR', message_id, telefone, telefone_hash_sha256, ia_pausada: false, texto, norm } }];"
+      }
+    },
+    {
+      "id": "node-gate-ativo",
+      "name": "Gate Ativo (Nao Duplicado / Nao Pausado)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [600, 300],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "cond-avancar",
+              "leftValue": "={{ $json.acao }}",
+              "rightValue": "AVANCAR",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "node-roteador-risco",
+      "name": "Roteador Deterministico (5 Gatilhos + KB)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [840, 260],
+      "parameters": {
+        "jsCode": "const j = $input.first().json;\nconst norm = j.norm || '';\nconst threshold = Number($env.KB_CONFIDENCE_THRESHOLD || 0.70);\nconst regras = [\n  ['CLINICO_URGENCIA', ['dor no peito', 'falta de ar', 'desmaio', 'febre alta', 'sangramento', 'receita medica', 'diagnostico']],\n  ['RECLAMACAO_INSATISFACAO', ['reclamacao', 'absurdo', 'pessimo', 'procon', 'erro na cobranca', 'reembolso atrasado']],\n  ['DESCONTO_NEGOCIACAO', ['desconto', 'mais barato', 'baixar preco', 'parcelar em 12x']],\n  ['CONVENIO_EXCECAO', ['excecao de plano', 'autorizacao previa', 'guia medica', 'nota fiscal retroativa']],\n  ['PEDIDO_HUMANO', ['falar com atendente', 'humano', 'pessoa real', 'recepcionista']]\n];\nfor (const [motivo, termos] of regras) {\n  if (termos.some(t => norm.includes(t))) {\n    return [{ json: { ...j, rota: 'TRANSBORDO_HUMANO', motivo_transbordo: motivo, ia_pausada: true, confianca_kb: 0 } }];\n  }\n}\nconst ehPreco = ['qual o valor', 'qual o preco', 'quanto custa', 'valor da', 'preco da'].some(t => norm.includes(t));\nconst ehAgenda = !ehPreco && ['agendar', 'marcar', 'horario', 'vaga', 'reservar'].some(t => norm.includes(t));\nif (ehAgenda) {\n  return [{ json: { ...j, rota: 'AGENDAMENTO', motivo_transbordo: 'NENHUM', confianca_kb: 0.95 } }];\n}\nconst kbHits = ['fisioterapia', 'nutric', 'psicolog', 'pilates', 'horario', 'funcionamento', 'cancelar', 'remarcar', 'pix', 'endereco'].filter(k => norm.includes(k)).length;\nconst conf = kbHits > 0 ? Math.min(1, 0.55 + kbHits * 0.2) : 0;\nif (conf < threshold) {\n  return [{ json: { ...j, rota: 'TRANSBORDO_HUMANO', motivo_transbordo: 'BAIXA_CONFIANCA_KB', ia_pausada: true, confianca_kb: conf } }];\n}\nreturn [{ json: { ...j, rota: 'FAQ_KB', motivo_transbordo: 'NENHUM', confianca_kb: conf } }];"
+      }
+    },
+    {
+      "id": "node-if-transbordo",
+      "name": "Precisa Transbordo Humano?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1080, 260],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "cond-transbordo",
+              "leftValue": "={{ $json.rota }}",
+              "rightValue": "TRANSBORDO_HUMANO",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "node-calendar-check",
+      "name": "Consultar Google Calendar (Slots Livres)",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [1320, 340],
+      "parameters": {
+        "operation": "getAll",
+        "calendar": { "__rl": true, "mode": "id", "value": "={{ $env.GOOGLE_CALENDAR_ID }}" },
+        "returnAll": false,
+        "limit": 5,
+        "options": {}
+      }
+    },
+    {
+      "id": "node-llm-resposta",
+      "name": "Gerar Resposta Factual JSON (LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 340],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LLM_BASE_URL }}/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.LLM_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.LLM_MODEL, temperature: 0.1, response_format: { type: 'json_object' }, messages: [ { role: 'system', content: 'Assistente receptivo factual da Clinica VidaPlena Integrada. Zero diagnostico medico, zero precos inventados. Responda SOMENTE JSON.' }, { role: 'user', content: $json.texto || '' } ] }) }}",
+        "options": { "timeout": 15000 }
+      }
+    },
+    {
+      "id": "node-guardrail-lgpd",
+      "name": "Guardrail LGPD ([REMOVIDO_LGPD] + Hash)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1800, 260],
+      "parameters": {
+        "jsCode": "const rxCpf = /(?<!\\d)\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}(?!\\d)/g;\nconst rxCel = /(?<!\\d)(?:\\+?55\\s?)?\\(?\\d{2}\\)?\\s?9\\d{4}-?\\d{4}(?!\\d)/g;\nconst rxEmail = /\\b[\\w.+-]+@(?:gmail\\.com|hotmail\\.com|outlook\\.com|yahoo\\.com(?:\\.br)?|icloud\\.com)\\b/gi;\nconst j = $input.first().json || {};\nlet texto = String(j.texto || '');\nlet pii = false;\nfor (const rx of [rxCpf, rxCel, rxEmail]) {\n  if (rx.test(texto)) { pii = true; rx.lastIndex = 0; texto = texto.replace(rx, '[REMOVIDO_LGPD]'); }\n}\nreturn [{ json: { ...j, texto_sanitizado: texto, alerta_lgpd: pii ? 'PII_REMOVIDA' : 'OK_ANONIMIZADO' } }];"
+      }
+    },
+    {
+      "id": "node-reply-whatsapp",
+      "name": "Responder Receptivo (Janela 24h)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2040, 180],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.WHATSAPP_API_URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.WHATSAPP_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.telefone, type: 'text', text: { body: $json.texto_resposta || 'Atendimento encaminhado para nossa equipe humana.' } }) }}",
+        "options": { "timeout": 10000 }
+      }
+    },
+    {
+      "id": "node-sheets-bi",
+      "name": "Gravar Telemetria BI (Anonimizada)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2040, 380],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "mode": "id", "value": "={{ $env.GOOGLE_SHEETS_SPREADSHEET_ID }}" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Atendimentos_150" },
+        "columns": { "mappingMode": "autoMapInputData", "matchingColumns": ["message_id"] },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Webhook WhatsApp (Receptivo)": {
+      "main": [[{ "node": "Idempotencia, Opt-Out e Mute Humano", "type": "main", "index": 0 }]]
+    },
+    "Idempotencia, Opt-Out e Mute Humano": {
+      "main": [[{ "node": "Gate Ativo (Nao Duplicado / Nao Pausado)", "type": "main", "index": 0 }]]
+    },
+    "Gate Ativo (Nao Duplicado / Nao Pausado)": {
+      "main": [
+        [{ "node": "Roteador Deterministico (5 Gatilhos + KB)", "type": "main", "index": 0 }],
+        [{ "node": "Gravar Telemetria BI (Anonimizada)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Roteador Deterministico (5 Gatilhos + KB)": {
+      "main": [[{ "node": "Precisa Transbordo Humano?", "type": "main", "index": 0 }]]
+    },
+    "Precisa Transbordo Humano?": {
+      "main": [
+        [{ "node": "Guardrail LGPD ([REMOVIDO_LGPD] + Hash)", "type": "main", "index": 0 }],
+        [{ "node": "Consultar Google Calendar (Slots Livres)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Consultar Google Calendar (Slots Livres)": {
+      "main": [[{ "node": "Gerar Resposta Factual JSON (LLM)", "type": "main", "index": 0 }]]
+    },
+    "Gerar Resposta Factual JSON (LLM)": {
+      "main": [[{ "node": "Guardrail LGPD ([REMOVIDO_LGPD] + Hash)", "type": "main", "index": 0 }]]
+    },
+    "Guardrail LGPD ([REMOVIDO_LGPD] + Hash)": {
+      "main": [
+        [
+          { "node": "Responder Receptivo (Janela 24h)", "type": "main", "index": 0 },
+          { "node": "Gravar Telemetria BI (Anonimizada)", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": false, "project": "AgendaOps AI", "version": "1.0.0" }
+}

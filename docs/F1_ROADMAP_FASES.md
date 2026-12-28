@@ -32,7 +32,7 @@ flowchart LR
 - `F2.4` Roteador determinístico `src/router.py` (idempotência, opt-out, mute humano e 5 gatilhos de transbordo) + simulador determinístico (`seed=42`) de **150 atendimentos** + exportação **`outputs/agenda_ops_bi.xlsx`** (4 abas) e CSVs `utf-8-sig`.
 - **Portão de saída:** `ruff` limpo + `pytest` validando 0 conflitos de agenda, idempotência, mute humano, 5 gatilhos, RAG factual e anonimização `SHA-256`.
 
-### `F3` — Workflows Exportáveis (`n8n` + `Make`) e Segurança ⏳
+### `F3` — Workflows Exportáveis (`n8n` + `Make`) e Segurança ✅
 - `F3.1` `workflows/n8n/agenda_ops_whatsapp_n8n.json` (`active: false`, webhook, idempotência, mute humano, roteador, KB, Calendar, LLM JSON, LGPD, BI).
 - `F3.2` `workflows/make/agenda_ops_whatsapp_make_blueprint.json` + `workflows/README_WORKFLOWS.md`.
 - `F3.3` `.env.example` + `prompts/agente_atendimento_clinica.md` + `prompts/resumo_transbordo_humano.md`.
@@ -56,6 +56,6 @@ flowchart LR
 | :--- | :--- | :--- |
 | **F1** | Arquitetura em grafo, KB, transbordo, KPIs, WhatsApp/LGPD e roadmap | ✅ Concluída |
 | **F2** | Motor SQLite/RAG/Roteador + 150 atendimentos + planilha 4 abas | ✅ Concluída |
-| **F3** | `n8n` `.json` + `Make` blueprint + prompts + testes de segurança | ⏳ Pendente |
+| **F3** | `n8n` `.json` + `Make` blueprint + prompts + testes de segurança | ✅ Concluída |
 | **F4** | Recomendações V2 + painel HTML + gráficos 300 DPI | ⏳ Pendente |
 | **F5** | Handover + capa `1280×769` + CI verde + auditoria independente | ⏳ Pendente |

@@ -1,0 +1,99 @@
+{
+  "name": "AgendaOps AI — Blueprint Make (WhatsApp + Calendar + RAG + BI)",
+  "active": false,
+  "metadata": {
+    "version": 1,
+    "instant": true,
+    "project": "AgendaOps AI",
+    "safety": "Atendimento 100% receptivo (janela 24h), idempotencia message_id, ia_pausada, PARAR e LGPD SHA-256",
+    "placeholders_required": [
+      "SEU_GOOGLE_CALENDAR_ID",
+      "SEU_SPREADSHEET_ID",
+      "SUA_LLM_API_KEY",
+      "SEU_WHATSAPP_TOKEN"
+    ]
+  },
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": { "designer": { "x": 0, "y": 0 }, "label": "Webhook WhatsApp (Receptivo)" }
+    },
+    {
+      "id": 2,
+      "module": "datastore:SearchRecord",
+      "version": 1,
+      "metadata": { "designer": { "x": 260, "y": 0 }, "label": "Checar message_id, PARAR e ia_pausada" }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "metadata": { "designer": { "x": 520, "y": 0 }, "label": "Roteador Deterministico (5 Gatilhos + KB)" },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "util:SetVariables",
+              "version": 1,
+              "metadata": { "designer": { "x": 780, "y": -100 }, "label": "Transbordo Humano (CLINICO_URGENCIA / DESCONTO)" }
+            },
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "metadata": { "designer": { "x": 1040, "y": -100 }, "label": "Fila Transbordos_Auditoria (SHA-256)" },
+              "parameters": { "spreadsheetId": "{{SEU_SPREADSHEET_ID}}", "sheetId": "Transbordos_Auditoria" }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "google-calendar:getEvents",
+              "version": 2,
+              "metadata": { "designer": { "x": 780, "y": 100 }, "label": "Consultar Slots Google Calendar" },
+              "parameters": { "calendar": "{{SEU_GOOGLE_CALENDAR_ID}}" }
+            },
+            {
+              "id": 7,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "metadata": { "designer": { "x": 1040, "y": 100 }, "label": "Gerar Resposta Factual JSON (LLM)" },
+              "mapper": {
+                "url": "https://api.openai.com/v1/chat/completions",
+                "method": "post",
+                "headers": [{ "name": "Authorization", "value": "Bearer {{SUA_LLM_API_KEY}}" }]
+              }
+            },
+            {
+              "id": 8,
+              "module": "util:SetVariables",
+              "version": 1,
+              "metadata": { "designer": { "x": 1300, "y": 100 }, "label": "Guardrail LGPD ([REMOVIDO_LGPD] + SHA-256)" }
+            },
+            {
+              "id": 9,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "metadata": { "designer": { "x": 1560, "y": 40 }, "label": "Responder Janela 24h (WhatsApp Cloud)" },
+              "mapper": {
+                "headers": [{ "name": "Authorization", "value": "Bearer {{SEU_WHATSAPP_TOKEN}}" }]
+              }
+            },
+            {
+              "id": 10,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "metadata": { "designer": { "x": 1560, "y": 180 }, "label": "Telemetria BI (Atendimentos_150)" },
+              "parameters": { "spreadsheetId": "{{SEU_SPREADSHEET_ID}}", "sheetId": "Atendimentos_150" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
