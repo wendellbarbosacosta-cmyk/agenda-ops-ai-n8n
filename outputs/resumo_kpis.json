@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "total_webhooks_recebidos": 160,
+  "atendimentos_validos": 150,
+  "webhooks_duplicados_ignorados": 6,
+  "opt_outs_registrados": 4,
+  "silencio_ia_pausada": 4,
+  "resolvidos_automaticamente": 118,
+  "taxa_resolucao_auto_pct": 78.7,
+  "agendamentos_confirmados": 56,
+  "conversao_agendamento_pct": 37.3,
+  "transbordos_humanos": 32,
+  "taxa_transbordo_pct": 21.3,
+  "tempo_medio_1a_resposta_seg": 2.64,
+  "conflitos_agenda_detectados": 0,
+  "conflitos_agenda_pct": 0.0,
+  "lembretes_anti_no_show_elegiveis": 56,
+  "chamadas_llm": 114,
+  "custo_total_llm_usd": 0.0626,
+  "custo_medio_atendimento_usd": 0.00042,
+  "receita_estimada_whatsapp_brl": 9660.0,
+  "registros_pii_removida": 1
+}

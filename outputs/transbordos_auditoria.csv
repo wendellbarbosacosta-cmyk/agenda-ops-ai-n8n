@@ -1,0 +1,33 @@
+﻿Atendimento ID,Telefone Hash,Motivo Transbordo,Alerta LGPD,Texto Log
+AT-000002,cbf8ab13de3fc369,DESCONTO_NEGOCIACAO,OK_ANONIMIZADO,Consegue dar desconto ou valor mais barato no pacote?
+AT-000004,8c8e57690134ddde,CONVENIO_EXCECAO,OK_ANONIMIZADO,Preciso de autorizacao previa e guia medica do plano
+AT-000007,a3ef8908edf066ab,DESCONTO_NEGOCIACAO,OK_ANONIMIZADO,Consegue dar desconto ou valor mais barato no pacote?
+AT-000014,a963ada38172c5b7,PEDIDO_HUMANO,OK_ANONIMIZADO,Quero falar com atendente humano por favor
+AT-000017,0d54a88c790fb0c9,DESCONTO_NEGOCIACAO,OK_ANONIMIZADO,Quero negociar valor para fechar 5 sessoes
+AT-000021,ba8d6fe1ffd7deff,CLINICO_URGENCIA,OK_ANONIMIZADO,"Estou com dor no peito forte, é grave?"
+AT-000022,9fec718b81890547,DESCONTO_NEGOCIACAO,OK_ANONIMIZADO,Consegue dar desconto ou valor mais barato no pacote?
+AT-000024,6cf20b3a3baeadb9,RECLAMACAO_INSATISFACAO,OK_ANONIMIZADO,Absurdo o atraso no reembolso atrasado
+AT-000025,8caed67376af6f11,DESCONTO_NEGOCIACAO,OK_ANONIMIZADO,Consegue dar desconto ou valor mais barato no pacote?
+AT-000026,04a928491f9ad956,CONVENIO_EXCECAO,OK_ANONIMIZADO,Preciso de autorizacao previa e guia medica do plano
+AT-000029,a6de3462f1eac56a,RECLAMACAO_INSATISFACAO,OK_ANONIMIZADO,"Quero registrar uma reclamacao, erro na cobranca!"
+AT-000035,f694c9a4a8f9bba9,CONVENIO_EXCECAO,OK_ANONIMIZADO,Preciso de autorizacao previa e guia medica do plano
+AT-000037,73651aabbe1be59e,CLINICO_URGENCIA,OK_ANONIMIZADO,Preciso de receita medica urgente
+AT-000039,7bf3a28f3a11b7cc,CLINICO_URGENCIA,OK_ANONIMIZADO,"Estou com dor no peito forte, é grave?"
+AT-000048,91e002eed750821c,BAIXA_CONFIANCA_KB,OK_ANONIMIZADO,Voces fazem cirurgia cardiaca robotica?
+AT-000051,79609fc1334c81a7,RECLAMACAO_INSATISFACAO,OK_ANONIMIZADO,Absurdo o atraso no reembolso atrasado
+AT-000055,70d1658c467477c5,CLINICO_URGENCIA,OK_ANONIMIZADO,"Estou com dor no peito forte, é grave?"
+AT-000064,f8a8f45bb91db69b,PEDIDO_HUMANO,OK_ANONIMIZADO,Quero falar com atendente humano por favor
+AT-000069,a980e7c93363c34c,CONVENIO_EXCECAO,OK_ANONIMIZADO,Preciso de autorizacao previa e guia medica do plano
+AT-000076,a0a571789a8d0b53,BAIXA_CONFIANCA_KB,OK_ANONIMIZADO,Voces fazem cirurgia odontologica a laser?
+AT-000079,16266723eee6f5ed,RECLAMACAO_INSATISFACAO,OK_ANONIMIZADO,"Quero registrar uma reclamacao, erro na cobranca!"
+AT-000082,bbf227022e99174d,CLINICO_URGENCIA,OK_ANONIMIZADO,"Estou com dor no peito forte, é grave?"
+AT-000087,dfa91921c8c13f88,CLINICO_URGENCIA,OK_ANONIMIZADO,"Estou com dor no peito forte, é grave?"
+AT-000091,2f071b26c24473a9,BAIXA_CONFIANCA_KB,OK_ANONIMIZADO,Voces fazem cirurgia cardiaca robotica?
+AT-000107,1d9e66c01a4d23be,RECLAMACAO_INSATISFACAO,OK_ANONIMIZADO,"Quero registrar uma reclamacao, erro na cobranca!"
+AT-000111,0eef762630e0bfe7,PEDIDO_HUMANO,OK_ANONIMIZADO,Quero falar com atendente humano por favor
+AT-000117,ae79bd63b274c59d,CLINICO_URGENCIA,OK_ANONIMIZADO,Preciso de receita medica urgente
+AT-000118,f36c4743e1e7aa71,RECLAMACAO_INSATISFACAO,OK_ANONIMIZADO,Absurdo o atraso no reembolso atrasado
+AT-000121,1d7052152902f5c9,BAIXA_CONFIANCA_KB,OK_ANONIMIZADO,Voces fazem cirurgia cardiaca robotica?
+AT-000130,ece4fc34d2894b8b,CLINICO_URGENCIA,OK_ANONIMIZADO,Preciso de receita medica urgente
+AT-000135,86c1de94c9382c1e,DESCONTO_NEGOCIACAO,OK_ANONIMIZADO,Consegue dar desconto ou valor mais barato no pacote?
+AT-000143,b015ac5f4905e759,PEDIDO_HUMANO,OK_ANONIMIZADO,Quero falar com atendente humano por favor

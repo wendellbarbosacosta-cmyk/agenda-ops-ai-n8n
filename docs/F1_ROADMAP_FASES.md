@@ -25,7 +25,7 @@ flowchart LR
 - `F1.4` Governança WhatsApp (anti-ban) e LGPD Saúde (`docs/F1_GOVERNANCA_WHATSAPP_LGPD.md`).
 - **Portão de saída:** 0 links quebrados, Mermaid balanceado, 0 dados pessoais/termos proibidos, PR #1 mergeado.
 
-### `F2` — Motor Python/SQLite/Pydantic + Simulação de 150 Atendimentos ⏳
+### `F2` — Motor Python/SQLite/Pydantic + Simulação de 150 Atendimentos ✅
 - `F2.1` `pyproject.toml`, `requirements.txt`, `src/models.py`, `src/lgpd_guard.py` (com hash `SHA-256` + mascaramento PII).
 - `F2.2` Base factual `data/kb_clinica.json` + buscador determinístico `src/rag_kb.py` citando `doc_id`.
 - `F2.3` Banco relacional `SQLite` (`src/agenda_db.py`) com constraint `UNIQUE (profissional_id, data_hora_inicio)` impedindo choque de horário.
@@ -55,7 +55,7 @@ flowchart LR
 | Fase | Entregável Principal | Status |
 | :--- | :--- | :--- |
 | **F1** | Arquitetura em grafo, KB, transbordo, KPIs, WhatsApp/LGPD e roadmap | ✅ Concluída |
-| **F2** | Motor SQLite/RAG/Roteador + 150 atendimentos + planilha 4 abas | ⏳ Pendente |
+| **F2** | Motor SQLite/RAG/Roteador + 150 atendimentos + planilha 4 abas | ✅ Concluída |
 | **F3** | `n8n` `.json` + `Make` blueprint + prompts + testes de segurança | ⏳ Pendente |
 | **F4** | Recomendações V2 + painel HTML + gráficos 300 DPI | ⏳ Pendente |
 | **F5** | Handover + capa `1280×769` + CI verde + auditoria independente | ⏳ Pendente |

@@ -1,0 +1,28 @@
+[project]
+name = "agenda-ops-ai-n8n"
+version = "0.2.0"
+description = "Atendimento WhatsApp com IA, Google Calendar, RAG factual, transbordo humano e BI."
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.0",
+  "openpyxl>=3.1",
+  "plotly>=5.0",
+  "matplotlib>=3.8",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
