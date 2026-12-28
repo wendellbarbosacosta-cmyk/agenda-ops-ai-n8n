@@ -1,0 +1,90 @@
+[
+  {
+    "doc_id": "KB-SERV-001",
+    "titulo": "Fisioterapia Ortopédica",
+    "especialidade": "fisioterapia",
+    "profissional_id": "PROF-F1",
+    "profissional_nome": "Dra. Camila Duarte",
+    "duracao_min": 50,
+    "valor_brl": 160.0,
+    "palavras_chave": ["fisioterapia", "fisio", "ortopedia", "coluna", "joelho", "sessao", "preco", "valor"],
+    "conteudo": "Sessão de Fisioterapia Ortopédica com Dra. Camila Duarte (50 min): R$ 160,00 (particular). Emissão de recibo para reembolso."
+  },
+  {
+    "doc_id": "KB-SERV-002",
+    "titulo": "Nutrição Clínica",
+    "especialidade": "nutricao",
+    "profissional_id": "PROF-N1",
+    "profissional_nome": "Dr. Rafael Nogueira",
+    "duracao_min": 60,
+    "valor_brl": 220.0,
+    "palavras_chave": ["nutricao", "nutricionista", "dieta", "alimentacao", "teleconsulta", "consulta", "preco", "valor"],
+    "conteudo": "Consulta de Nutrição Clínica com Dr. Rafael Nogueira (60 min): R$ 220,00 (presencial ou teleconsulta)."
+  },
+  {
+    "doc_id": "KB-SERV-003",
+    "titulo": "Psicologia Adulto",
+    "especialidade": "psicologia",
+    "profissional_id": "PROF-P1",
+    "profissional_nome": "Dra. Beatriz Tavares",
+    "duracao_min": 50,
+    "valor_brl": 190.0,
+    "palavras_chave": ["psicologia", "psicologa", "terapia", "ansiedade", "online", "teleconsulta", "preco", "valor"],
+    "conteudo": "Sessão de Psicologia Adulto com Dra. Beatriz Tavares (50 min): R$ 190,00 (presencial ou online)."
+  },
+  {
+    "doc_id": "KB-SERV-004",
+    "titulo": "Pilates Clínico",
+    "especialidade": "pilates",
+    "profissional_id": "PROF-L1",
+    "profissional_nome": "Instrutor Lucas Ferreira",
+    "duracao_min": 50,
+    "valor_brl": 120.0,
+    "palavras_chave": ["pilates", "postura", "alongamento", "aula", "sessao", "preco", "valor"],
+    "conteudo": "Sessão de Pilates Clínico com Instrutor Lucas Ferreira (50 min): R$ 120,00 (particular)."
+  },
+  {
+    "doc_id": "KB-POL-001",
+    "titulo": "Horário de funcionamento",
+    "especialidade": null,
+    "profissional_id": null,
+    "profissional_nome": null,
+    "duracao_min": null,
+    "valor_brl": null,
+    "palavras_chave": ["horario", "funcionamento", "aberto", "sabado", "domingo", "atendimento", "fecha", "abre"],
+    "conteudo": "Funcionamento: Segunda a sexta das 08:00 às 19:00; sábado das 08:00 às 13:00. Domingos e feriados fechado."
+  },
+  {
+    "doc_id": "KB-POL-002",
+    "titulo": "Cancelamento e Remarcação",
+    "especialidade": null,
+    "profissional_id": null,
+    "profissional_nome": null,
+    "duracao_min": null,
+    "valor_brl": null,
+    "palavras_chave": ["cancelar", "cancelamento", "remarcar", "remarcacao", "antecedencia", "multa", "trocar"],
+    "conteudo": "Cancelamento ou remarcação gratuito com até 12 horas de antecedência. Fora do prazo, a recepção avalia o caso."
+  },
+  {
+    "doc_id": "KB-POL-003",
+    "titulo": "Pagamento e Convênios",
+    "especialidade": null,
+    "profissional_id": null,
+    "profissional_nome": null,
+    "duracao_min": null,
+    "valor_brl": null,
+    "palavras_chave": ["pagamento", "pix", "cartao", "debito", "credito", "recibo", "reembolso", "convenio", "plano"],
+    "conteudo": "Aceitamos Pix, cartão de crédito e débito. Emitimos recibo para reembolso; não há credenciamento direto de planos no autoatendimento."
+  },
+  {
+    "doc_id": "KB-POL-004",
+    "titulo": "Endereço e Modalidades",
+    "especialidade": null,
+    "profissional_id": null,
+    "profissional_nome": null,
+    "duracao_min": null,
+    "valor_brl": null,
+    "palavras_chave": ["endereco", "onde", "fica", "localizacao", "brasilia", "scs", "online", "presencial", "estacionamento"],
+    "conteudo": "Endereço fictício: SCS Quadra Exemplo, Bloco B, Sala 402 — Brasília/DF. Psicologia e Nutrição oferecem teleconsulta."
+  }
+]
